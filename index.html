@@ -651,8 +651,8 @@
     <div class="modal">
       <h4 id="importTitle">Importer une liste</h4>
       <p>Colle une liste (1 entrée par ligne). Les doublons (même code) seront regroupés automatiquement.</p>
-      <textarea id="importText" placeholder="CT 123456
-CT 111222
+      <textarea id="importText" placeholder="CT123456
+CT111222
 ..."></textarea>
       <div class="modal-actions">
         <button type="button" class="mini-btn ghost" id="importCancel">Annuler</button>
@@ -737,7 +737,7 @@ CT 111222
     }
 
     function buildDedupeKey(entry) {
-      return (entry.code || "").replace(/\s+/g, " ").trim().toUpperCase();
+      return (entry.code || "").replace(/\s+/g, "").trim().toUpperCase();
     }
 
     function addToHistory(entry) {
@@ -965,7 +965,7 @@ CT 111222
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
       return lines.map(l => {
         const m = l.match(/^(ct)\s*([0-9]{6})$/i) || l.match(/^(ct)\s*([0-9]{1,})$/i);
-        return m ? `CT ${m[2]}` : l;
+        return m ? `CT${m[2]}` : l;
       });
     }
 
@@ -1138,7 +1138,7 @@ CT 111222
       const pme = document.getElementById('formPME').checked;
       const f = calculateF(montant, pme);
 
-      const code = `CT ${a}${b}${c}${d}${eVal}${f}`;
+      const code = `CT${a}${b}${c}${d}${eVal}${f}`;
 
       document.getElementById('generatedCode').textContent = code;
       document.getElementById('codeBox').style.display = 'block';
